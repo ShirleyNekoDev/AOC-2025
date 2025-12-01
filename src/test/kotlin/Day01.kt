@@ -25,8 +25,19 @@ object Day01Tests {
     }
 
     @Test
+    fun `turn dial with zero cross count`() {
+        assertEquals(0, Day01.Dial(50).turnRightWithZeroCrossCount(10).second)
+        assertEquals(10, Day01.Dial(50).turnRightWithZeroCrossCount(1000).second)
+        assertEquals( 0, Day01.Dial(50).turnLeftWithZeroCrossCount(10).second)
+        assertEquals( 1, Day01.Dial(50).turnLeftWithZeroCrossCount(100).second)
+
+        assertEquals(0, Day01.Dial(0).turnRightWithZeroCrossCount(1).second)
+        assertEquals( 0, Day01.Dial(0).turnLeftWithZeroCrossCount(1).second)
+    }
+
+    @Test
     fun `Part 2 short`() {
-        assertEquals(1, Day01.part2(readInput("Day01_short")))
+        assertEquals(6, Day01.part2(readInput("Day01_short")))
     }
 
     @Test
