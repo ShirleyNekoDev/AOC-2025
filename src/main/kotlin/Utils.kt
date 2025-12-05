@@ -23,3 +23,21 @@ fun String.md5() = BigInteger(1, MessageDigest.getInstance("MD5").digest(toByteA
 fun Any?.println() = println(this)
 
 fun <T> List<T>.peek(consumer: (T) -> Unit) = also { forEach(consumer) }
+
+fun <T : Comparable<T>> Iterable<T>.firstIndexOfMax(): Int = iterator().firstIndexOfMax()
+fun <T : Comparable<T>> Iterator<T>.firstIndexOfMax(): Int {
+    if(!hasNext())
+        throw NoSuchElementException()
+    var index = 0
+    var maxValue: T = next()
+    var maxIndex = index
+    while(hasNext()) {
+        val v = next()
+        index++
+        if(v > maxValue) {
+            maxValue = v
+            maxIndex = index
+        }
+    }
+    return maxIndex
+}
